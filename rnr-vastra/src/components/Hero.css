@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;800&display=swap");
+
+.hero {
+  position: relative;
+  height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 75% 40%, #7a1230 0%, transparent 55%),
+    linear-gradient(135deg, #3b0a1c, #5c0f2b 50%, #3b0a1c);
+}
+
+/* LEFT */
+.hero-left { max-width: 560px; z-index: 2; }
+
+.hero-tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #e8b84a;
+  letter-spacing: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.hero-tag .line { width: 50px; height: 1px; background: #e8b84a; }
+
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: 80px;
+  line-height: 1.05;
+  margin: 15px 0 0;
+}
+.hero-title span { color: #e8b84a; }
+
+.hero-script {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: 66px;
+  margin: 0 0 15px;
+}
+
+.hero-text { font-size: 18px; line-height: 1.6; color: #f1dfe5; }
+
+.hero-btn {
+  margin-top: 28px;
+  padding: 18px 38px;
+  border: none;
+  border-radius: 40px;
+  background: #e8b84a;
+  color: #2a0a14;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hero-btn:hover { background: #fff; transform: translateY(-2px); }
+
+/* RIGHT CARDS */
+.hero-cards {
+  position: relative;
+  width: 720px;
+  height: 440px;
+  flex-shrink: 0;
+  margin-right: 30px;
+}
+
+.hero-card {
+  position: absolute;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(232, 184, 74, 0.6);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  transition: all 0.8s ease;
+}
+.hero-card img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-card.pos0 { left: 0;   top: 70px; width: 190px; height: 290px; transform: rotate(-5deg); z-index: 1; }
+.hero-card.pos1 { left: 160px; top: 0;  width: 280px; height: 420px; z-index: 3;
+  border-color: #f3c96b; box-shadow: 0 0 40px rgba(243, 201, 107, 0.5); }
+.hero-card.pos2 { left: 420px; top: 60px; width: 160px; height: 270px; transform: rotate(5deg); z-index: 2; }
+.hero-card.pos3 { left: 560px; top: 90px; width: 150px; height: 260px; transform: rotate(7deg); z-index: 1; }
+
+/* ARROWS + DOTS */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid #c4425f;
+  background: rgba(60, 10, 25, 0.6);
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 5;
+}
+.hero-arrow:hover { background: #e8b84a; color: #2a0a14; }
+.hero-arrow.left { left: 20px; }
+.hero-arrow.right { right: 20px; }
+
+.hero-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  z-index: 5;
+}
+.dot { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; }
+.dot.active { background: #e8b84a; }
+
+/* FEATURES BAR */
+.features {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 40px;
+  padding: 22px 10px;
+  transform: translateY(-30px);
+  border: 1px solid #c4425f;
+  border-radius: 22px;
+  background: #4a0d24;
+  color: #fff;
+  position: relative;
+  z-index: 6;
+}
+.feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.feature-icon { font-size: 36px; }
+.feature h4 { margin: 0; font-size: 18px; }
+.feature p { margin: 3px 0 0; font-size: 14px; color: #e5c9d2; }
+
+/* BUBBLE ABOVE THE BOX */
+.feature-bubble {
+  position: absolute;
+  bottom: calc(100% + 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  background: #fff;
+  color: #333;
+  padding: 14px 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 50;
+  text-align: left;
+  animation: bubbleIn 0.2s ease;
+}
+
+.feature-bubble b {
+  color: #4a0f22;
+  font-size: 15px;
+}
+
+.feature .feature-bubble p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.feature-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #fff;
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

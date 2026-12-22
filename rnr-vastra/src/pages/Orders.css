@@ -1,0 +1,96 @@
+.orders {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.orders h2 {
+  color: #4a0d24;
+  margin-bottom: 20px;
+}
+
+.order-box {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.order-head {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 15px 20px;
+  background: #f7f2f4;
+  border-bottom: 1px solid #ddd;
+}
+
+.order-head small {
+  color: #565959;
+  font-size: 12px;
+}
+
+.order-head p {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.order-status {
+  margin: 15px 20px 0;
+  font-weight: bold;
+  color: #067d62;
+}
+
+.order-status.cancelled {
+  color: #cc0c39;
+}
+
+.order-item {
+  display: flex;
+  gap: 20px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-item img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.order-item h3 {
+  margin: 0 0 6px;
+}
+
+.order-item p {
+  margin: 3px 0;
+  color: #565959;
+}
+
+.order-price {
+  font-weight: bold;
+  color: #4a0d24 !important;
+}
+
+.order-cancel {
+  margin: 15px 20px;
+  padding: 10px 20px;
+  background: #fff;
+  color: #cc0c39;
+  border: 1px solid #cc0c39;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.orders-btn {
+  padding: 12px 24px;
+  background: #d4a017;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
