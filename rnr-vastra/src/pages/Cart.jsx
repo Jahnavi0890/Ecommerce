@@ -1,18 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import { useOrders } from "../context/OrdersContext";
 import "./Cart.css";
 
 export default function Cart() {
-  const { cart, count, removeFromCart, changeQty, total, clearCart } = useCart();
-  const { placeOrder } = useOrders();
+  const { cart, count, removeFromCart, changeQty, total } = useCart();
   const navigate = useNavigate();
 
-  const handleBuy = () => {
-    placeOrder(cart, total);
-    clearCart();
-    navigate("/orders");
-  };
+  const handleBuy = () => navigate("/checkout");
 
   if (cart.length === 0) {
     return (

@@ -16,6 +16,7 @@ import Login from "./pages/Login";
 import Deals from "./pages/Deals";
 import NewArrivals from "./pages/NewArrivals";
 import Footer from "./components/Footer";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/deals" element={<Deals />} />
               <Route path="/new-arrivals" element={<NewArrivals />} />
+              <Route path="/checkout" element={<Checkout />} />
             </Routes>
             <Footer />
           </BrowserRouter>

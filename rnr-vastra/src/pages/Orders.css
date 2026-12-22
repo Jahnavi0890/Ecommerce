@@ -94,3 +94,21 @@
   font-weight: 600;
   cursor: pointer;
 }
+.order-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.order-tabs button {
+  padding: 10px 22px;
+  border: 1.5px solid #7a1030;
+  border-radius: 25px;
+  background: #fff;
+  color: #7a1030;
+  font-weight: bold;
+  cursor: pointer;
+}
+.order-tabs button.on {
+  background: #7a1030;
+  color: #fff;
+}

@@ -36,7 +36,7 @@ export function OrdersProvider({ children }) {
     }).catch(() => console.log("Orders save failed"));
   }, [orders, loadedFor]);
 
-  const placeOrder = (items, total) => {
+  const placeOrder = (items, total, details) => {
     const order = {
       id: "RNR" + Date.now().toString().slice(-8),
       date: new Date().toLocaleDateString("en-IN", {
@@ -47,6 +47,7 @@ export function OrdersProvider({ children }) {
       items,
       total,
       status: "Placed",
+      ...details,
     };
     setOrders((prev) => [order, ...prev]);
     return order;

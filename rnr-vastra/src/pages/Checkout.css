@@ -1,0 +1,96 @@
+.co {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  max-width: 1050px;
+  margin: 40px auto;
+  padding: 0 16px;
+  align-items: start;
+  color: #333;
+}
+.co-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(122, 16, 48, 0.12);
+  animation: rise 0.5s ease;
+}
+.co h3 { color: #7a1030; margin: 8px 0 16px; }
+.co input:not([type="radio"]) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1.5px solid #eaded2;
+  border-radius: 10px;
+  background: #fdf8f3;
+}
+.co label {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid #eaded2;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.co label:has(input:checked) { border-color: #9b1c45; background: #fcecf1; }
+.co input[type="radio"] { accent-color: #9b1c45; }
+.co-free { margin: 0 0 8px; color: #1f7a3f; font-weight: bold; }
+.co-bar { height: 8px; background: #eee; border-radius: 10px; overflow: hidden; }
+.co-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #e8b84a, #9b1c45);
+  transition: width 0.5s;
+}
+.co-items { max-height: 280px; overflow-y: auto; margin: 16px 0; }
+.co-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0e6dc;
+}
+.co-item img { width: 70px; height: 80px; object-fit: cover; border-radius: 10px; }
+.co-item div { flex: 1; }
+.co-item h4 { margin: 0 0 6px; font-size: 14px; }
+.co-item small { color: #777; }
+.co-row { display: flex; justify-content: space-between; padding: 6px 0; }
+.co-total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #7a1030;
+  border-top: 2px dashed #e8b84a;
+  margin-top: 8px;
+  padding-top: 12px;
+}
+.co-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #7a1030, #b02454);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.co-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(122, 16, 48, 0.35); }
+.co-empty { max-width: 400px; margin: 60px auto; text-align: center; }
+@keyframes rise { from { opacity: 0; transform: translateY(25px); } }
+@media (max-width: 800px) { .co { grid-template-columns: 1fr; } }
+
+.co-loc {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1.5px dashed #9b1c45;
+  border-radius: 10px;
+  background: #fcecf1;
+  color: #7a1030;
+  font-weight: bold;
+  cursor: pointer;
+}

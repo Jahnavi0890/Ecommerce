@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useOrders } from "../context/OrdersContext";
 import "./Orders.css";
@@ -5,6 +6,11 @@ import "./Orders.css";
 export default function Orders() {
   const { orders, cancelOrder } = useOrders();
   const navigate = useNavigate();
+  const [tab, setTab] = useState("active");
+
+  const active = orders.filter((o) => o.status === "Placed");
+  const history = orders.filter((o) => o.status !== "Placed");
+  const list = tab === "active" ? active : history;
 
   if (orders.length === 0) {
     return (
@@ -21,7 +27,18 @@ export default function Orders() {
     <section className="orders">
       <h2>Returns & Orders</h2>
 
-      {orders.map((o) => (
+      <div className="order-tabs">
+        <button className={tab === "active" ? "on" : ""} onClick={() => setTab("active")}>
+          Active Orders ({active.length})
+        </button>
+        <button className={tab === "history" ? "on" : ""} onClick={() => setTab("history")}>
+          History ({history.length})
+        </button>
+      </div>
+
+      {list.length === 0 && <p>Ikkada orders levu.</p>}
+
+      {list.map((o) => (
         <div className="order-box" key={o.id}>
           <div className="order-head">
             <div>
@@ -38,13 +55,14 @@ export default function Orders() {
             </div>
           </div>
 
-          <p
-            className={
-              o.status === "Cancelled" ? "order-status cancelled" : "order-status"
-            }
-          >
+          <p className={o.status === "Cancelled" ? "order-status cancelled" : "order-status"}>
             {o.status}
           </p>
+
+          {o.address && (
+            <p>📍 {o.address.house}, {o.address.city} - {o.address.pincode}</p>
+          )}
+          {o.payment && <p>Payment: {o.payment}</p>}
 
           {o.items.map((item) => (
             <div className="order-item" key={item.id + (item.size || "")}>
@@ -63,10 +81,7 @@ export default function Orders() {
           ))}
 
           {o.status === "Placed" && (
-            <button
-              className="order-cancel"
-              onClick={() => cancelOrder(o.id)}
-            >
+            <button className="order-cancel" onClick={() => cancelOrder(o.id)}>
               Cancel Order
             </button>
           )}
